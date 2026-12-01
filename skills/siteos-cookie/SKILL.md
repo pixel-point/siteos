@@ -72,6 +72,8 @@ Bottom right requires runtime 11.8.0 or later. It mirrors the action order on de
 
 Bottom bar requires a Cookie service that accepts `bottom-bar` and runtime 11.24.0 or later. It docks the first banner to the bottom edge, places the actions below the message on phones and opens preferences in the centered dialog.
 
+With runtime 11.25.0 and a compatible Cookie service, set `banner.theme.barContentMaxWidth` to the site's inner content width in CSS pixels (integer, minimum 320). Measure between its content edges, excluding its gutters. Omit the field for an unrestricted shared bar. A regional `appearance.theme` inherits an omitted width and can use `null` for full width.
+
 All numeric values above are integers. Widget radius 0 makes a square; radius at least half the button size makes a circle. `stack` (`horizontal`/`vertical`) and `gap` (4–32px) matter when two privacy buttons exist. Keep the existing `zIndex` unless a real widget overlap requires changing it. The button appears after the first choice; accept or reject in a disposable preview to inspect it, then reopen preferences. Do not mistake the initial banner for the persistent button.
 
 Glass defaults to 55% background opacity and 16px blur. Lower opacity reveals more of the page; 100% is opaque. Text and icons remain opaque. Unsupported backdrop filtering, reduced transparency and forced colors use a solid fallback. Widget styling is independent of the banner and applies in every region; only its colors inherit from the resolved banner theme when unset. Shape/material apply to both privacy buttons, while the icon belongs to Cookie settings.

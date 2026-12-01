@@ -42,11 +42,29 @@ both interfaces merely to confirm their connection.
    and context while following cursors. Missing data does not establish health or successful setup.
 5. Include origin, Organization, Project, Environment and evidence time in the result when relevant.
 
-When the host lists `siteos_run_report_code`, use it for questions that join saved Analytics traffic
-and technical SEO findings in one Project environment. Pass the body of an async JavaScript function.
-`await reports.analytics(options)` and `await reports.seoAudit(options)` return their direct MCP
-tools' data objects. Supply the target once in the tool arguments. Use up to eight reads and return
-focused JSON with source periods, audit IDs and coverage. Direct tools support single-report questions.
+When a question needs multiple reports, read the current `siteos_run_report_code` description for
+the methods the connected server supports. Pass the target once and the body of an async JavaScript
+function. Each `await reports.method(options)` returns the corresponding MCP tool's data object.
+Use up to eight reads and return focused JSON with source periods, coverage and remaining cursors.
+
+- **Trace and Cookie.** Use `traceServices` for traffic and banner status, `traceCoverage` for the
+  published collection mode, and `traceIssues`, `traceIssue` or `traceObservations` for dated
+  evidence on a page. An open before-consent finding needs a recorded choice to establish an
+  explicit refusal. With `configuration.collectionStart === "after_consent"`, activity before
+  consent is unknown. A null banner or an unavailable Cookie source also means unknown.
+  Use `cookieSite({ section: "publication" })` for the published revision and `cookieAnalytics`
+  for anonymous banner interaction totals.
+- **Pulse.** Join `pulseRuns({ status: "failed", trigger: "schedule" })` to `pulseChecks()` by
+  `run.check.id` and `check.id`. Use `check.monitor.incident` for the current incident and
+  `pulseRun({ runId })` for saved failure details. Follow `nextCursor` with the same filters.
+- **Search.** Select the intended index from `searchIndices()`. Pass its `indexId` to both
+  `searchVisitors` and `searchQuery` when comparing historical zero-result searches with today's
+  published results. Preserve withheld queries and the report's UTC period.
+- **Forms.** Use `formsList` for form IDs and counts. `formsDeliveries({ formId })` reads
+  administrator-only Mailchimp outcomes. Follow `nextBefore` as `before` when counting retained
+  rows. Report pending, failed, cancelled and delivered separately. Submission fields and contact
+  profiles are outside Code Mode.
+
 For an exact audit URL, read `selectedPage` from `reports.seoAudit({ pageUrl, rule })`. The `pages`
 array is paginated. If a source report exceeds 250,000 bytes, narrow it to a rule or severity relevant
 to the question and state that scope. A missing `selectedPage` leaves findings for that URL unknown.
