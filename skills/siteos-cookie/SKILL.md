@@ -59,7 +59,7 @@ Edit these fields inside the returned `draft`; do not replace the entire draft w
 
 | Area | Supported configuration |
 | --- | --- |
-| Banner layout | `banner.layout`: `bottom` (bottom left), `bottom-right` or `center` |
+| Banner layout | `banner.layout`: `bottom` (bottom left), `bottom-right`, `center` or `bottom-bar` (full-width bottom bar) |
 | Banner colors | `banner.theme.accent`, `background`, `foreground`, `muted`: six-digit HEX |
 | Banner geometry | `banner.theme.radius`: 0–24; `paddingX`, `paddingTop`, `paddingBottom`, `contentGap`, `buttonGap`: integer pixels 0–48 |
 | Banner surface | `banner.theme.surface`: `solid` or `glass`; `backgroundOpacity`: 0–100; `backdropBlur`: 0–40 |
@@ -69,6 +69,8 @@ Edit these fields inside the returned `draft`; do not replace the entire draft w
 | Persistent button icon | `banner.floatingControls.icon`: `cookie`, `shield`, `sliders` or `custom`; `iconSize`: 16–32 |
 
 Bottom right requires runtime 11.8.0 or later. It mirrors the action order on desktop, with Accept on the left and Cookie settings on the right. At widths up to 580px, every position uses the normal order with Accept on the right. Regional `appearance.layout` supports the same values. Existing `bottom` settings keep the bottom-left position.
+
+Bottom bar requires a Cookie service that accepts `bottom-bar` and runtime 11.24.0 or later. It docks the first banner to the bottom edge, places the actions below the message on phones and opens preferences in the centered dialog.
 
 All numeric values above are integers. Widget radius 0 makes a square; radius at least half the button size makes a circle. `stack` (`horizontal`/`vertical`) and `gap` (4–32px) matter when two privacy buttons exist. Keep the existing `zIndex` unless a real widget overlap requires changing it. The button appears after the first choice; accept or reject in a disposable preview to inspect it, then reopen preferences. Do not mistake the initial banner for the persistent button.
 
