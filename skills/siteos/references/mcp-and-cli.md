@@ -100,7 +100,7 @@ Project selector; do not ask for an Environment for this panel.
 | Rank tracking | `rankings` | `reportId`: research run ID |
 | Domain Overview / competitors | `domain` | `reportId`: research run ID |
 | Backlinks | `backlinks` | `reportId`: research run ID |
-| Observed crawler and assistant requests | `ai-traffic` | `trafficView` selects `crawlers`, `pages`, `assistant-visits`, `markdown-requests` or `failed-requests`. Use `trafficPeriod: "12h"` for intraday trends. For any environment use `siteos_seo_get_ai_traffic` with `view`, `period`, date, bot or failure filters. |
+| Observed crawler and assistant requests | `ai-traffic` | `trafficView` selects `crawlers`, `pages`, `assistant-visits`, `markdown-requests`, `failed-requests` or `unrecognized`. Use `trafficPeriod: "12h"` for intraday trends. For any environment use `siteos_seo_get_ai_traffic` with `view`, `period`, date, bot or failure filters. |
 | Category AI Visibility | `ai-visibility` | `reportId`: category research run ID (CLI history kind `ai-rankings`) |
 | Individual Prompt checks | `prompt-checks` | `reportId`: single-prompt run ID (CLI history kind `ai-visibility`) |
 | Indexed Brand lookup | `brand` | `reportId`: research run ID |

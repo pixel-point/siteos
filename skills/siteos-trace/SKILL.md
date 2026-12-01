@@ -7,7 +7,7 @@ description: Investigate website tracking and configure evidence-backed event ch
 
 Read the [shared execution contract](../siteos/references/mcp-and-cli.md) once per task before choosing tools or resolving context, including when this skill is invoked directly. Apply the service-specific workflow below after that shared contract.
 
-Hosted reads: `siteos_trace_get_coverage`, `siteos_trace_get_report`, `siteos_trace_list_events`, `siteos_trace_list_issues`, `siteos_trace_get_issue`, `siteos_trace_list_observations`, `siteos_trace_get_gtm_summary`, `siteos_trace_get_services`, `siteos_trace_get_campaign_tagging`, `siteos_trace_get_ga4` and `siteos_trace_get_notifications`.
+Hosted reads: `siteos_trace_get_coverage`, `siteos_trace_get_report`, `siteos_trace_list_events`, `siteos_trace_list_issues`, `siteos_trace_get_issue`, `siteos_trace_list_observations`, `siteos_trace_get_gtm_summary`, `siteos_trace_get_services`, `siteos_trace_get_campaign_tagging`, `siteos_trace_get_ga4` `siteos_trace_get_notifications` and `siteos_trace_get_weekly_event_losses`.
 
 Trace combines Google reports/configuration history with optional browser observations. Use its Health Summary, Destinations and
 Debugger to understand where an event was observed and why a rule raised an issue. It is separate
@@ -32,6 +32,16 @@ The workflow supports SiteOS Analytics and other supported destinations, with or
 For destination coverage, independent CMP readiness, SDK/pixel evidence and repeat diagnostics,
 read [Integration monitoring](references/integration-monitoring.md). These capabilities depend on
 the observed runtime and published rules; a server or plugin upgrade alone does not install them.
+
+## Agency questions and confirmed changes
+
+For “Which clients lost their lead event this week?”, read the granted Organizations and paginate their authorized Projects. Use the environments in scope and each client's documented lead event. When its name is unknown, check the tracking plan or ask for the mapping and identify that target as unverified. Call `siteos_trace_get_weekly_event_losses` in batches of up to ten explicit `{organizationId,projectId,environment,event}` targets. The week starts Monday at 00:00 UTC. If the hosted tool is unavailable, use `siteos_trace_list_issues` per target, with the exact event, all states and seven days. Follow the cursor and filter by the matching loss rule and last finding time.
+
+Summarize affected clients, events, providers, finding times and current issue states. Use the opening time to distinguish new findings from ongoing ones. Before reporting that a previously working event disappeared, verify an earlier observation for the same event and provider. Otherwise describe the missing expectation. Include issue and observation links and identify recovered or snoozed findings. Identify unavailable targets, truncated lists and environments with no retained observations. An absent finding alone cannot establish healthy delivery or lost leads.
+
+Read the linked issue and related observations before proposing a change. Show the Organization, Project, environment, event, evidence and exact proposed change. For an incorrect expectation, read the current tracking plan and show the before/after for the affected rule and its draft version. Ask the owner to confirm that draft edit; then save it with `expectedDraftVersion` using the bound CLI and verify the saved draft. Actual tag or site repairs require a verified change in their own source. A published rule change requires separate authorization.
+
+For an explicitly requested temporary snooze, show the issue and an absolute UTC expiry. After the owner confirms the proposal, use the same explicitly bound Project and environment with `trace issue snooze --id <issueId> --until <UTC expiry> --if-updated-at <snoozeReview.expectedUpdatedAt> --environment <slug> --json`. Re-read the issue and verify its expiry. A stale review requires fresh evidence and confirmation. If the scoped CLI is unavailable, link to the issue or Rules screen for the owner to confirm there. A weekly report itself authorizes reads only.
 
 ## Google Analytics investigations
 

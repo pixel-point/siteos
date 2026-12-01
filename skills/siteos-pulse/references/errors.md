@@ -50,8 +50,10 @@ Check deployments or a runner just to enable Errors. Leave existing monitoring u
    - Next.js 16.3+ (16.x): wrap the final config with `withPulseErrors` from
      `@siteoshq/pulse/nextjs/config`, outside other config plugins. Use
      `process.env.NEXT_PUBLIC_SITEOS_RELEASE` in both browser and server initialization. The wrapper
-     derives it from `SITEOS_RELEASE`, `VERCEL_GIT_COMMIT_SHA`, or Git; provide `SITEOS_RELEASE` for
-     Git-free source archives. Run builds from the Next project directory. Preserve existing hooks.
+     honors the `release` option, then `SITEOS_RELEASE`. SDK 0.10.2+ uses `VERCEL_DEPLOYMENT_ID`
+     before falling back to `VERCEL_GIT_COMMIT_SHA` or Git. If the build has no identifier,
+     supply a unique `SITEOS_RELEASE` per build. Run builds from the Next project directory.
+     Preserve existing hooks.
    - Other supported Node builds: call `uploadSourceMaps` from `@siteoshq/pulse/build` in the
      framework's post-build hook, with explicit output directories, generated URL prefixes and the
      same build release. Reuse the project's build system; do not introduce a new CLI invocation

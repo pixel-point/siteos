@@ -2,7 +2,7 @@
 
 # SiteOS CLI Command Reference
 
-Package: `@siteoshq/cli@3.12.0`
+Package: `@siteoshq/cli@3.13.0`
 
 Regenerate this file after CLI command or help changes with `pnpm siteos:cli-contract:write`.
 
@@ -114,7 +114,7 @@ siteos trace observations [--environment <slug>] [--provider <provider>] [--even
 siteos trace campaign-tagging [--environment <slug>] [--period <24h|7d>] [--json]
 siteos trace issue show --id <uuid> [--environment <slug>] [--cursor <finding-cursor>] [--json]
 siteos trace issue <acknowledge|resolve> --id <uuid> [--environment <slug>] [--json]
-siteos trace issue snooze --id <uuid> --until <ISO date|24h|7d> [--environment <slug>] [--json]
+siteos trace issue snooze --id <uuid> --until <ISO date|24h|7d> [--if-updated-at <UTC timestamp>] [--environment <slug>] [--json]
 siteos trace observation show --batch-id <uuid> --event-id <uuid> [--environment <slug>] [--json]
 siteos trace installation <show|ensure|save|publish> [--environment <slug>] [--input <draft.json>] [--json]
 siteos trace installation publish --acknowledge-outdated-runtime [--environment <slug>] [--json]
@@ -148,7 +148,7 @@ siteos seo export --audit <id> --kind <pages|issues|changes> --format <csv|json>
 siteos seo ai-traffic status [--environment <slug>] [--json]
 siteos seo ai-traffic connect --output <new-private-env-file> [--environment <slug>] [--json]
 siteos seo ai-traffic test [--file <private-env-file>] [--environment <slug>] [--json]
-siteos seo ai-traffic report [--period 12h | --days <1|7|14|30> | --from <YYYY-MM-DD> --to <YYYY-MM-DD>] [--view <crawlers|pages|assistant-visits|markdown-requests|failed-requests>] [--bot <name>] [--failed] [--query <text>] [--page <number>] [--environment <slug>] [--json]
+siteos seo ai-traffic report [--period 12h | --days <1|7|14|30> | --from <YYYY-MM-DD> --to <YYYY-MM-DD>] [--view <crawlers|pages|assistant-visits|markdown-requests|failed-requests|unrecognized>] [--bot <name>] [--failed] [--query <text>] [--page <number>] [--environment <slug>] [--json]
 siteos seo ai-traffic revoke <source-id> [--environment <slug>] [--json]
 siteos seo content status [--environment <slug>] [--json]
 siteos seo content history [--environment <slug>] [--json]
