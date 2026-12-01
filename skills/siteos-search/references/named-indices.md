@@ -21,7 +21,18 @@ Creation requires an owner/admin and explicit task scope. Use the ID returned by
 not the display name or slug. An unknown or foreign ID fails; never retry by dropping `--index`.
 Omitting the selector addresses only the preserved legacy default. The first explicitly created
 index in an empty environment becomes its default. New indices start empty; no content or keys
-are copied from another index. Current commands do not rename, delete or change the default index.
+are copied from another index.
+
+For an explicitly requested display-name change, use
+`siteos search index rename --environment SLUG --index INDEX_ID --name 'New name' --json`.
+Keep using the same index ID, slug and installed credentials. Check installed CLI help and server
+support if the operation is unavailable.
+
+Preview deletion with `siteos search index delete --environment SLUG --index INDEX_ID --json`.
+Review the environment, name, document count, active keys and replacement choices. Deletion requires
+explicit authorization for that index and `--confirm-name 'CURRENT NAME'`. Deleting a default with
+siblings also requires the chosen `--replacement-index OTHER_INDEX_ID`; deleting the last index
+leaves the environment empty. Never delete an index to implement a rename.
 
 ## Keep every operation in scope
 

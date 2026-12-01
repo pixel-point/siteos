@@ -7,7 +7,7 @@ description: Use when installing, upgrading, diagnosing, or discovering commands
 
 Use `siteos seo ai-traffic status|connect|test|report|revoke` to manage a website's server source and inspect crawler activity. CLI 3.11.0 supports `report --period 12h --view assistant-visits` and the views `markdown-requests` and `failed-requests`. Use `report --from YYYY-MM-DD --to YYYY-MM-DD` for inclusive UTC dates within the last 30 days. Read the [source installation procedure](../siteos-seo/references/ai-traffic.md) when connecting a site.
 
-Search supports independent indices per Project environment. Use `search index list/create` and pass `--index ID` to subsequent hosted Search operations. Named-index `--install` writes distinct credential variables and reports their names in safe installation metadata; do not overwrite another index's variables. See the Search skill's [index workflow](../siteos-search/references/named-indices.md).
+Search supports independent indices per Project environment. Use `search index list/create` and pass `--index ID` to subsequent hosted Search operations. CLI 3.12.0 adds `search index rename` to change the display name and `search index delete` to preview the impact and confirm deletion with the exact current name. Named-index `--install` writes distinct credential variables and reports their names in safe installation metadata; do not overwrite another index's variables. See the Search skill's [index workflow](../siteos-search/references/named-indices.md).
 
 Read the [shared execution contract](../siteos/references/mcp-and-cli.md) once per task before choosing tools or resolving context, including when this skill is invoked directly. Apply the service-specific workflow below after that shared contract.
 

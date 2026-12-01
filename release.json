@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "name": "siteos",
-  "version": "3.19.0",
+  "version": "3.19.1",
   "author": {
     "name": "Pixel Point",
     "email": "info@pixelpoint.io",
@@ -11,11 +11,11 @@
   "source": {
     "repository": "https://github.com/pixel-point/siteos-platform",
     "path": "plugins/siteos",
-    "revision": "ba23e74c516589ad81ac0c1ab251d4580f937fcd"
+    "revision": "cc8d24c3a7c61040173ae00408d694b1890d9a1b"
   },
   "artifact": {
     "algorithm": "sha256",
-    "digest": "ff4951056bee837e8d35c29e07438a3b47f39a86ef4d0c94966d9c5657012cd5",
+    "digest": "da916cb6f1f51ed9f0994d4f8e802dc2304f46107492282695ffb83244232bf7",
     "entries": 130,
     "excludes": [
       "release.json"
