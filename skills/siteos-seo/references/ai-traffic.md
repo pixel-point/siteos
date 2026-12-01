@@ -1,6 +1,6 @@
 # AI Traffic
 
-Resolve the exact Organization, Project and environment first. Open **SEO/GEO → AI Traffic** for server-observed bot requests. Use `siteos_seo_get_ai_traffic` to read the source state, UTC trends and saved rows. Supply `organizationId`, `projectId` and `environment`. Filters include `days` (7 or 30), `view` (crawlers or pages), canonical `bot`, `failedOnly`, table `query` and `page`. In a supported conversation host, open Production with `siteos_open_project_panel` and section `ai-traffic`. For mentions or answer citations, open AI Visibility.
+Resolve the exact Organization, Project and environment first. Open **SEO/GEO → AI Traffic** for server-observed bot requests. Use `siteos_seo_get_ai_traffic` to read the source state, UTC trends and saved rows. Supply `organizationId`, `projectId` and `environment`. Each daily bucket includes a `crawlers` map of counts by crawler name. For dates, use `days` (1, 7, 14 or 30) or both `from` and `to` within the last 30 UTC days. The CLI accepts the same custom dates as `--from YYYY-MM-DD --to YYYY-MM-DD`. Other filters include `view` (crawlers or pages), canonical `bot`, `failedOnly`, table `query` and `page`. In a supported conversation host, open Production with `siteos_open_project_panel` and section `ai-traffic`. For mentions or answer citations, open AI Visibility.
 
 ## Connect a website
 
