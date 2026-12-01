@@ -2,7 +2,7 @@
 
 # SiteOS CLI Command Reference
 
-Package: `@siteoshq/cli@3.10.0`
+Package: `@siteoshq/cli@3.11.0`
 
 Regenerate this file after CLI command or help changes with `pnpm siteos:cli-contract:write`.
 
@@ -148,7 +148,7 @@ siteos seo export --audit <id> --kind <pages|issues|changes> --format <csv|json>
 siteos seo ai-traffic status [--environment <slug>] [--json]
 siteos seo ai-traffic connect --output <new-private-env-file> [--environment <slug>] [--json]
 siteos seo ai-traffic test [--file <private-env-file>] [--environment <slug>] [--json]
-siteos seo ai-traffic report [--days <1|7|14|30> | --from <YYYY-MM-DD> --to <YYYY-MM-DD>] [--view <crawlers|pages>] [--bot <name>] [--failed] [--query <text>] [--page <number>] [--environment <slug>] [--json]
+siteos seo ai-traffic report [--period 12h | --days <1|7|14|30> | --from <YYYY-MM-DD> --to <YYYY-MM-DD>] [--view <crawlers|pages|assistant-visits|markdown-requests|failed-requests>] [--bot <name>] [--failed] [--query <text>] [--page <number>] [--environment <slug>] [--json]
 siteos seo ai-traffic revoke <source-id> [--environment <slug>] [--json]
 siteos seo content status [--environment <slug>] [--json]
 siteos seo content history [--environment <slug>] [--json]
