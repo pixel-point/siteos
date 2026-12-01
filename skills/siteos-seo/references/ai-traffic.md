@@ -1,0 +1,13 @@
+# AI Traffic
+
+Resolve the exact Organization, Project and environment first. Open **SEO/GEO → AI Traffic** for server-observed bot requests. Use `siteos_seo_get_ai_traffic` to read the source state, UTC trends and saved rows. Supply `organizationId`, `projectId` and `environment`. Filters include `days` (7 or 30), `view` (crawlers or pages), canonical `bot`, `failedOnly`, table `query` and `page`. In a supported conversation host, open Production with `siteos_open_project_panel` and section `ai-traffic`. For mentions or answer citations, open AI Visibility.
+
+## Connect a website
+
+1. Check `siteos seo ai-traffic status --environment <slug> --json` in the bound repository. Confirm the returned website and selected environment. An existing source keeps its active key. Obtain it from the site's secret store for a connection test.
+2. For a requested new connection, run `siteos seo ai-traffic connect --environment <slug> --output <new-private-env-file>`. This creates a credential for one resource and writes server variables to a private file. Transfer variables to the target server's secret environment. Keep the token out of chat, Git, client bundles and MCP arguments.
+3. For Next.js, install `@siteoshq/ai-traffic` and import `observeCrawler` from `@siteoshq/ai-traffic/next` in the site's existing `proxy.ts` (Next.js 16) or `middleware.ts` (15). Call `observeCrawler(request, event, { paths: ["/", "/docs"] })` with that website's public path prefixes and preserve routing. Static exports and paths served ahead of the hook need a server/CDN log source. Select one observation point for each path. The source dialog provides a Python JSON-lines forwarder with stable request IDs.
+4. Run `siteos seo ai-traffic test --environment <slug> --file <private-env-file>`. This records a successful credential probe with zero visits. Verify delivery through the website with an approved test route or observe the next incoming crawler. Read `siteos seo ai-traffic report --days 7 --view pages --environment <slug> --json`. A controlled crawler request counts as one observation. Label synthetic traffic when reporting acceptance.
+5. For an explicitly requested disconnection, read the current source ID, then run `siteos seo ai-traffic revoke <source-id> --environment <slug>`. Revocation retains history. Update the server secret when reconnecting.
+
+An empty report can mean the source is unconnected, the key has only been tested, or no recognized requests reached the selected public paths in the period. Distinguish these using source timestamps. Proxy observations omit the final HTTP status. Server/CDN logs can supply it. Identity is claimed by the user agent.

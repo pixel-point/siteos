@@ -2,7 +2,7 @@
 
 # SiteOS CLI Command Reference
 
-Package: `@siteoshq/cli@3.8.1`
+Package: `@siteoshq/cli@3.9.0`
 
 Regenerate this file after CLI command or help changes with `pnpm siteos:cli-contract:write`.
 
@@ -145,6 +145,11 @@ siteos seo notifications show [--environment <slug>] [--json]
 siteos seo notifications destinations [--environment <slug>] [--json]
 siteos seo notifications set --enabled <true|false> [--destination <candidate-id>] --severity <error|warning> --failures <true|false> --revision <number> [--environment <slug>] [--json]
 siteos seo export --audit <id> --kind <pages|issues|changes> --format <csv|json> --output <new-file> [--query <text>] [--rule <id>] [--severity <error|warning|notice>] [--state <page-or-change-state>] [--environment <slug>] [--json]
+siteos seo ai-traffic status [--environment <slug>] [--json]
+siteos seo ai-traffic connect --output <new-private-env-file> [--environment <slug>] [--json]
+siteos seo ai-traffic test [--file <private-env-file>] [--environment <slug>] [--json]
+siteos seo ai-traffic report [--days <7|30>] [--view <crawlers|pages>] [--bot <name>] [--failed] [--query <text>] [--page <number>] [--environment <slug>] [--json]
+siteos seo ai-traffic revoke <source-id> [--environment <slug>] [--json]
 siteos seo content status [--environment <slug>] [--json]
 siteos seo content history [--environment <slug>] [--json]
 siteos seo content findings [--scan <id>] [--query <text>] [--kind <metadata|heading|placeholder|spelling|grammar|copy>] [--status <confirmed|checking|review|unconfirmed|outdated>] [--page <number>] [--environment <slug>] [--json]

@@ -1,6 +1,6 @@
 ---
 name: siteos-seo
-description: Use for SiteOS SEO/GEO setup and improvement, Sanity Studio plugin setup, technical audits, verified fixes, keywords, competitors, backlinks, GSC Insights and AI visibility. Study the target, read evidence and run authorized checks for an exact Project environment; distinguish these from autonomous agent-readiness tests.
+description: Use for SiteOS SEO/GEO setup and improvement, Sanity Studio plugin setup, technical audits, verified fixes, keywords, competitors, backlinks, GSC Insights, AI visibility and AI Traffic crawler requests. Study the target, read evidence and run authorized checks for an exact Project environment; distinguish these from autonomous agent-readiness tests.
 ---
 
 # SiteOS SEO/GEO
@@ -11,6 +11,8 @@ Study the website, turn SEO and AI-search evidence into prioritized improvements
 authorized setup, checks and fixes through verification. Use this skill for search-engine and
 AI-answer visibility; use `$siteos-search` for search inside a website, `$siteos-pulse`
 for availability checks and `$siteos-analytics` for measured visits and conversions.
+
+For incoming bot requests, follow [AI Traffic setup and reporting](references/ai-traffic.md). It covers the server SDK, access logs, environment-specific CLI credentials, the headless MCP report and the conversation panel.
 
 The application calls this service **SEO/GEO**. GEO means generative engine optimization here,
 not geographic targeting. The command remains `siteos seo`, the service key is `seo`, and this

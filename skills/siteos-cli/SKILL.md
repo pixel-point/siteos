@@ -5,6 +5,8 @@ description: Use when installing, upgrading, diagnosing, or discovering commands
 
 # SiteOS CLI
 
+Use `siteos seo ai-traffic status|connect|test|report|revoke` to manage a website's server source and inspect crawler activity. Read the [source installation procedure](../siteos-seo/references/ai-traffic.md) when connecting a site.
+
 Search supports independent indices per Project environment. Use `search index list/create` and pass `--index ID` to subsequent hosted Search operations. Named-index `--install` writes distinct credential variables and reports their names in safe installation metadata; do not overwrite another index's variables. See the Search skill's [index workflow](../siteos-search/references/named-indices.md).
 
 Read the [shared execution contract](../siteos/references/mcp-and-cli.md) once per task before choosing tools or resolving context, including when this skill is invoked directly. Apply the service-specific workflow below after that shared contract.
