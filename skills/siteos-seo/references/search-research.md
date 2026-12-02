@@ -338,6 +338,13 @@ rechecking and a later comparable GSC measurement are separate actions under the
 
 ## Opportunities
 
+Use the current Open items as the actionable queue. Read the matched page, its saved Google
+inspection and all signals on its action before proposing an edit. Passive ranking, backlink,
+publishing and AI observations appear in notes. A public offer link or an authorized Analytics
+goal can explain the priority. An audit text match alone does not establish a ranking or a
+content gap. Older API versions retain the historical candidate rules described below.
+
+
 Use Opportunities when the user asks what to work on first or to "find the best opportunity and
 implement it". It ranks saved evidence only; reading never syncs Google, runs research or spends
 credits:
@@ -385,27 +392,18 @@ are deferred to the end of the list: fix the blockers, or run the missing audit 
 scope, before content or AI-answer work. Other audit findings still appear only on pages with
 search traffic. Content proposals follow the skill's honest-content rules.
 
-`not-indexed` items come from Google's saved URL Inspection answers, not from the site audit: one
-item per reason Google gives (`reason`, with Google's wording in `label`), listing the pages with
-the day each answer was saved (`checkedAt`) and Google's last crawl (`crawledAt`, null when it
-never crawled the page). Only the homepage and sitemap pages are listed. Pages with noindex, a
-robots block, a redirect or another canonical are left out, and a page Google has not inspected
-is unknown, never "not indexed". `sources.indexing` is `empty` until an indexing check has run
-in Search Console → Indexing; starting one is the user's action. The next step follows the reason:
+Indexing Opportunities reconcile saved Google URL Inspection answers with the same environment's
+Site Audit. Preserve the source dates and Google's reason. Use the per-page incoming links and
+redirect destination evidence supplied by SiteOS. A complete full audit can identify a missing
+link; partial or absent evidence calls for checking. A discovered sitemap page with a confirmed
+incoming link leaves Open automatically. For an unknown URL, check the last successful sitemap
+read and inspect important pages. For a crawled URL, review its HTML and canonical before proposing
+a content change. A working redirect to a confirmed indexed destination can clear a historical
+Google redirect error. A broken or unchecked destination stays actionable.
 
-- `unknown_to_google`: check that the sitemap is submitted and read, link to the page from pages
-  Google already knows, then ask the owner to request indexing in Search Console.
-- `discovered`: add internal links and keep the page in the sitemap; a young domain is crawled
-  slowly, so do not propose more pages to speed it up.
-- `crawled`: the content overlaps another page or adds too little. Read the page and what ranks
-  for its search before proposing a rewrite or a merge.
-- Other reasons (a 404 or server error Google saw, a soft 404, a duplicate without a canonical)
-  name what to fix on the website.
-
-An answer is as of its inspection date: say that date, and never claim a page is still out of
-the index today. You cannot request indexing or start a validation; the owner does that in
-Search Console. Never create new pages to fix an indexing item. They need CLI and server
-releases that support `version=4`.
+A later inspection or audit updates Open without a Done mark. Mark as done records a user-reported
+change. Owners and full users can request indexing in Search Console. Reading Opportunities
+starts no checks. These items require the application and CLI contract `version=4`.
 
 `notes["average-position"]`, when present, explains why the property's average position got
 worse: a page or query gained impressions far down the results (below position 20) while
