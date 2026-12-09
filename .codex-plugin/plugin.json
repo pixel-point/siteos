@@ -1,7 +1,7 @@
 {
   "name": "siteos",
-  "version": "3.20.1",
-  "description": "One SiteOS plugin for common Projects, Auth, Pulse, Cookie, Forms, Search, Trace, SEO/GEO, Integrations, Analytics and Storage.",
+  "version": "3.21.0",
+  "description": "One SiteOS plugin for common Projects, CMS, Auth, Pulse, Cookie, Forms, Search, Trace, SEO/GEO, Integrations, Analytics and Storage.",
   "author": {
     "name": "Pixel Point",
     "email": "info@pixelpoint.io",
@@ -26,13 +26,14 @@
     "seo",
     "geo",
     "integrations",
-    "storage"
+    "storage",
+    "cms"
   ],
   "skills": "./skills/",
   "interface": {
     "displayName": "SiteOS",
     "shortDescription": "Operate SiteOS with MCP, CLI and focused skills",
-    "longDescription": "Select one website Project and work across SiteOS with remote MCP reads, a CLI for local workflows and CI, and focused skills with explicit configuration, publication and runtime verification.",
+    "longDescription": "Select one website Project and work across SiteOS with visual CMS editing, scoped MCP tools, a CLI for local workflows and CI, and focused skills with explicit configuration, publication and runtime verification.",
     "developerName": "Pixel Point",
     "websiteURL": "https://siteos.sh",
     "privacyPolicyURL": "https://siteos.sh/privacy",
@@ -51,6 +52,7 @@
       "$siteos-cli inspect CLI readiness and available commands",
       "$siteos-auth authenticate and select the correct Organization",
       "$siteos-pulse configure and deploy Playwright monitoring",
+      "$siteos-cms open a website article in the visual editor",
       "$siteos-search inspect this external project and configure managed search",
       "$siteos-forms add a managed contact form to this project",
       "$siteos-analytics configure website analytics and verify a custom event",

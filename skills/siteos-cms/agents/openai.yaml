@@ -1,0 +1,4 @@
+interface:
+  display_name: "SiteOS CMS"
+  short_description: "Edit website articles in the conversation"
+  default_prompt: "Use $siteos-cms to open the selected Project article in the visual editor."

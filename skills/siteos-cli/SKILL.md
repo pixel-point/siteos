@@ -27,6 +27,10 @@ Run `npx --yes @siteoshq/cli@latest health-check --json` for read-only local dia
 
 Load [references/command-reference.md](references/command-reference.md) whenever exact commands, flags, exit codes, state files, or environment overrides matter. That file is generated from the current CLI help and must not be edited manually.
 
+## Markdown collections
+
+CLI 3.14.0 adds `siteos cms --help` for opening articles, reading collections, checking drafts and explicitly saving to a Project working branch. Use [the CMS workflow](../siteos-cms/SKILL.md) for panel and command selection. CLI 3.13.0 and earlier do not include these commands.
+
 ## Hosted installation
 
 CLI 1.1.1 and newer defaults to `https://app.siteos.sh`. Upgrade older versions before starting
