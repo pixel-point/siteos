@@ -1,6 +1,6 @@
 ---
 name: siteos
-description: Use for SiteOS setup, common Project and environment selection, an unspecified SiteOS request, or work spanning multiple services. Routes one repository and website Project to focused CLI, Auth, Pulse, Cookie, Forms, Search, Trace, SEO/GEO, Integrations, Analytics and Storage workflows.
+description: Use for SiteOS setup, common Project and environment selection, an unspecified SiteOS request, or work spanning multiple services. Routes one repository and website Project to focused CLI, Auth, Pulse, Cookie, Forms, Search, Trace, SEO/GEO, Integrations, Analytics, Storage and Markdown CMS workflows.
 ---
 
 # SiteOS
@@ -21,6 +21,7 @@ The following workflow applies when the task needs CLI Project operations.
 3. Follow [Projects and environments](references/projects-and-environments.md) to verify or select the repository's exact Organization, Project and environment without changing the global Auth default. Use `project list --organization <id> --json` for discovery and `project use <project-id> --organization <id> --environment <slug> --json` for an identified target. Create a Project only when the task requests a new website/product; never create one to recover a stale selection. Ask only if the target remains ambiguous or inaccessible.
 4. For an explicitly requested new website setup, follow [guided onboarding](references/guided-onboarding.md): collect its URL, offer optional connections and skipping, and deliver the bounded initial report summary. Existing/invited Organization work does not start this flow automatically. Otherwise read the service attachments from Project status. `project use` never creates service resources. Configure only the service requested by the user with `npx @siteoshq/cli project connect <service> --json`. To retain an existing service resource and its keys, use `--resource <id>` explicitly; never infer identity from a matching name or slug.
 5. Route the work:
+   - `$siteos-cms` opens Git-owned website articles in a visual conversation panel, checks drafts and saves explicitly requested edits to the selected working branch.
    - For B2B marketing, sales and paid outcomes, use [Project growth](references/project-growth.md) to turn sourced research into a reviewable commercial brief and measure a campaign.
    - `$siteos-pulse`: Playwright monitoring, GitHub PR browser/code verification, independent Check usage, local validation and deployments.
    - `$siteos-cookie`: consent banner drafts, installation, publication and consent analytics.

@@ -2,7 +2,7 @@
 
 # SiteOS CLI Command Reference
 
-Package: `@siteoshq/cli@3.13.0`
+Package: `@siteoshq/cli@3.14.0`
 
 Regenerate this file after CLI command or help changes with `pnpm siteos:cli-contract:write`.
 
@@ -16,6 +16,7 @@ siteos cookie --help
 siteos trace --help
 siteos analytics --help
 siteos storage --help
+siteos cms --help
 siteos seo --help
 siteos integrations --help
 siteos pulse --help
@@ -188,6 +189,16 @@ siteos seo gsc disconnect --revision <number> [--environment <slug>] [--json]
 siteos seo opportunities [--type <losing-clicks|close-to-top|ctr-gap|cannibalization|technical|not-indexed|ai-answers|publishing-pace|referring-domains|not-ranking|brand-position|ai-sources>] [--status <open|hidden|done>] [--limit <1-100>] [--environment <slug>] [--json]
 siteos seo opportunities done <key> [--at <ISO time>] [--note <text>] [--url <https link>] [--environment <slug>] [--json]
 siteos seo opportunities reopen <key> [--environment <slug>] [--json]
+```
+
+## CMS
+
+```text
+siteos cms list [--collection <name>] [--environment <slug>] [--json]
+siteos cms get --collection <name> --slug <article> [--environment <slug>] [--json]
+siteos cms open [--collection <name>] [--slug <article>] [--environment <slug>] [--json]
+siteos cms check --input <draft.json|-> [--environment <slug>] [--json]
+siteos cms save --input <draft.json|-> --confirm [--environment <slug>] [--json]
 ```
 
 ## Analytics

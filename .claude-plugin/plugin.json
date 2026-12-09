@@ -1,7 +1,7 @@
 {
   "name": "siteos",
-  "version": "3.20.1",
-  "description": "One SiteOS plugin for common Projects, Auth, Pulse, Cookie, Forms, Search, Trace, SEO/GEO, Integrations, Analytics and Storage.",
+  "version": "3.21.0",
+  "description": "One SiteOS plugin for common Projects, CMS, Auth, Pulse, Cookie, Forms, Search, Trace, SEO/GEO, Integrations, Analytics and Storage.",
   "author": {
     "name": "Pixel Point",
     "email": "info@pixelpoint.io",
@@ -26,7 +26,8 @@
     "seo",
     "geo",
     "integrations",
-    "storage"
+    "storage",
+    "cms"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json"

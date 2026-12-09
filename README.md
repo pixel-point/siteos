@@ -2,14 +2,14 @@
 
 This repository distributes the public SiteOS Agent plugin: one installation with an orchestrator and focused skills for the unified CLI, common Projects, Auth, Pulse, Cookie, Forms, Search, Trace, SEO/GEO, Analytics, Storage, and Integrations.
 
-Release: 3.20.1.
+Release: 3.21.0.
 
 ## Install
 
 ### Codex
 
 ```sh
-codex plugin marketplace add https://github.com/pixel-point/siteos.git --ref v3.20.1
+codex plugin marketplace add https://github.com/pixel-point/siteos.git --ref v3.21.0
 codex plugin add siteos@siteos
 ```
 
@@ -42,7 +42,7 @@ The installation above pins a release tag. Refreshing that marketplace keeps the
 
 ```sh
 codex plugin marketplace remove siteos
-codex plugin marketplace add https://github.com/pixel-point/siteos.git --ref v3.20.1
+codex plugin marketplace add https://github.com/pixel-point/siteos.git --ref v3.21.0
 codex plugin add siteos@siteos
 ```
 
@@ -93,6 +93,10 @@ Investigates destinations, events, properties, tracking issues and Debugger evid
 
 Connects Organization providers and configures explicit notification destinations without sending messages implicitly.
 
+### CMS (`$siteos-cms`)
+
+Open website Markdown in the conversation editor for the selected Project environment. Review a proposed edit, check the website schema and save explicitly to the working Git branch.
+
 ### SEO/GEO (`$siteos-seo`)
 
 Coordinates complete SEO/GEO setup and improvements, or focused audits and research. Studies the website, reviews technical and Performance evidence, GSC, keywords, competitors, backlinks and AI visibility; runs authorized checks and verifies fixes while preserving environment scope, coverage and research credits.
@@ -127,6 +131,7 @@ $siteos-search inspect this project and configure managed search
 $siteos-forms add a managed contact form to this project
 $siteos-storage upload website assets, review duplicate names and publish the selected versions
 $siteos-analytics configure website analytics and verify a custom event
+$siteos-cms open the Staging documentation article in the visual editor
 $siteos-seo complete SEO/GEO setup, research and verified improvements for this website
 ```
 
@@ -140,6 +145,7 @@ $siteos-seo complete SEO/GEO setup, research and verified improvements for this 
 /siteos:siteos-search inspect this project and configure managed search
 /siteos:siteos-forms add a managed contact form to this project
 /siteos:siteos-storage upload website assets, review duplicate names and publish the selected versions
+/siteos:siteos-cms open the Staging documentation article in the visual editor
 /siteos:siteos-analytics configure website analytics and verify a custom event
 ```
 
