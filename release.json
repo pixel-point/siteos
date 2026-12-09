@@ -11,7 +11,7 @@
   "source": {
     "repository": "https://github.com/pixel-point/siteos-platform",
     "path": "plugins/siteos",
-    "revision": "0cc6f8315db5fb15dd52905b2094c6c7a8ccab70"
+    "revision": "6769eb56563a4092e0d301ffdbc4eae0783d0e3d"
   },
   "artifact": {
     "algorithm": "sha256",
